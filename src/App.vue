@@ -21,15 +21,15 @@
           <button class="btn fw-bold shadow-sm flex-grow-1" 
                   style="background-color: #d97706; color: white; border: none;" 
                   @click="showSelisihModal = true">
-            <i class="fas fa-balance-scale me-2"></i> AUDIT SELISIH FISIK
+            <i class="fas fa-balance-scale me-2"></i> STOCK RECONCILIATION
           </button>
           
           <button class="btn btn-danger fw-bold shadow-sm flex-grow-1" @click="sapuBersihDatabase">
-            <i class="fas fa-broom me-2"></i> BERSIHKAN BLOK SILUMAN
+            <i class="fas fa-broom me-2"></i> ORPHANED BLOCK CLEANUP
           </button>
 
           <button class="btn btn-warning fw-bold shadow-sm flex-grow-1" @click="showDuplicateModal = true">
-            <i class="fas fa-clone me-2"></i> CEK ITEM DUPLIKAT
+            <i class="fas fa-clone me-2"></i> DUPLICATE ITEM MASTER
           </button>
 
           <!-- 🔥 KUNCI GANDA: Tombol Ini Cuma Muncul di Layar manoramasnif@gmail.com 🔥 -->

@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { ref as dbRef, onValue, update, get } from 'firebase/database'
+import { ref as dbRef, onValue, update, get, remove } from 'firebase/database'
 import { db } from '../firebase'
 // 🔥 TAMBAHAN: Import data user yang lagi login
 import { user } from './useAuth'
@@ -349,5 +349,18 @@ export function useStok() {
     }
   }
 
-  return { refreshData, jalankanAudit, kirimTransaksi, kirimMutasi, sapuBersihDatabase, catatStokRandom } 
+  // Hapus hanya item master yang belum pernah memiliki transaksi.
+  const hapusItemBaru = async (idUnik) => {
+    if (!idUnik) throw new Error('ID item tidak valid.')
+    const [masterSnap, historySnap] = await Promise.all([
+      get(dbRef(db, 'stok_benang/' + idUnik)),
+      get(dbRef(db, 'riwayat_transaksi/' + idUnik))
+    ])
+    if (!masterSnap.exists()) throw new Error('Item sudah tidak ditemukan.')
+    if (historySnap.exists() && Object.keys(historySnap.val() || {}).length > 0) {
+      throw new Error('Item sudah memiliki riwayat transaksi. Penghapusan diblokir agar histori dan audit stok tetap aman.')
+    }
+    await remove(dbRef(db, 'stok_benang/' + idUnik))
+  }
+  return { refreshData, jalankanAudit, kirimTransaksi, kirimMutasi, sapuBersihDatabase, catatStokRandom, hapusItemBaru } 
 }

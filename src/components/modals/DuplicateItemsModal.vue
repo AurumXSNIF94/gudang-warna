@@ -38,8 +38,8 @@
               <span v-if="index === 0" class="record-tag">Record pertama · cek sebagai master</span>
             </div>
             <button class="btn btn-sm btn-outline-danger flex-shrink-0"
-              :disabled="deletingId === item.idUnik || Number(item.stok || 0) !== 0 || Number(item.stokAwal || 0) !== 0"
-              :title="Number(item.stok || 0) !== 0 || Number(item.stokAwal || 0) !== 0 ? 'Stok harus nol sebelum dihapus' : 'Hapus item ini'"
+               :disabled="index === 0 || deletingId === item.idUnik || Number(item.stok || 0) !== 0 || Number(item.stokAwal || 0) !== 0"
+               :title="index === 0 ? 'Disimpan sebagai master utama' : (Number(item.stok || 0) !== 0 || Number(item.stokAwal || 0) !== 0 ? 'Stok harus nol sebelum dihapus' : 'Hapus item ini')"
               @click="hapusDuplikat(item)">
               <i :class="deletingId === item.idUnik ? 'fas fa-spinner fa-spin' : 'fas fa-trash-alt'"></i>
               <span class="ms-1">{{ deletingId === item.idUnik ? 'Deleting' : 'Delete' }}</span>

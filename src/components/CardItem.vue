@@ -95,6 +95,9 @@
         <button class="btn btn-action btn-random-action" title="Cek Random Fisik" @click="$emit('cek-random', item)">
           <i class="fas fa-search"></i>
         </button>
+        <button class="btn btn-action btn-delete-item" title="Hapus Item Baru" @click="$emit('hapus-item', item)">
+          <i class="fas fa-trash-alt"></i>
+        </button>
       </div>
       
       <div v-else class="d-grid">
@@ -117,7 +120,7 @@ const props = defineProps({
 })
 
 // 🔥 PERUBAHAN: Tambah 'cek-random' di defineEmits 🔥
-defineEmits(['transaksi', 'riwayat', 'cek-random'])
+defineEmits(['transaksi', 'riwayat', 'cek-random', 'hapus-item'])
 
 const fmt = n => Number(n || 0).toLocaleString('id-ID', {
   minimumFractionDigits: 2, maximumFractionDigits: 2
@@ -168,6 +171,9 @@ const sisaTanpaBlok = computed(() => {
 </script>
 
 <style scoped>
+.btn-delete-item { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+.btn-delete-item:hover { background: #fee2e2; color: #b91c1c; }
+
 /* CARD BASE */
 .card-item {
   border-radius: 20px;

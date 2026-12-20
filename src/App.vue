@@ -28,6 +28,10 @@
             <i class="fas fa-broom me-2"></i> BERSIHKAN BLOK SILUMAN
           </button>
 
+          <button class="btn btn-warning fw-bold shadow-sm flex-grow-1" @click="showDuplicateModal = true">
+            <i class="fas fa-clone me-2"></i> CEK ITEM DUPLIKAT
+          </button>
+
           <!-- 🔥 KUNCI GANDA: Tombol Ini Cuma Muncul di Layar manoramasnif@gmail.com 🔥 -->
           <button v-if="currentUser?.email?.toLowerCase() === 'manoramasnif@gmail.com'"
                   class="btn fw-bold shadow-sm flex-grow-1" 
@@ -72,6 +76,7 @@
       
       <!-- 🔥 TAMBAHAN: Komponen AdminModal di-render di sini 🔥 -->
       <AdminModal v-if="showAdminModal" @close="showAdminModal = false" />
+      <DuplicateItemsModal v-if="showDuplicateModal" @close="showDuplicateModal = false" />
       
       <EditTransModal
         v-if="activeEditTrans"
@@ -109,6 +114,7 @@ import SuratJalanModal from './components/modals/SuratJalanModal.vue'
 import BlokModal from './components/modals/BlokModal.vue'
 // 🔥 TAMBAHAN: Import file AdminModal.vue lu 🔥
 import AdminModal from './components/modals/AdminModal.vue'
+import DuplicateItemsModal from './components/modals/DuplicateItemsModal.vue'
 
 import { showDailyModal } from './composables/useDaily'
 import { showMutasiModal } from './composables/useMutasi'
@@ -134,6 +140,7 @@ const dailyModalRef = ref(null)
 
 // 🔥 TAMBAHAN: State biar modalnya bisa disembunyi/tampil 🔥
 const showAdminModal = ref(false)
+const showDuplicateModal = ref(false)
 
 const visibleItems   = computed(() => filteredItems.value.slice(0, itemsToShow.value))
 const showTransModal = computed(() => !!activeTrans.value)

@@ -21,7 +21,7 @@
           <button class="btn fw-bold shadow-sm flex-grow-1" 
                   style="background-color: #d97706; color: white; border: none;" 
                   @click="showSelisihModal = true">
-            <i class="fas fa-balance-scale me-2"></i> COCOKKAN STOK FISIK
+            <i class="fas fa-balance-scale me-2"></i> CEK SELISIH STOK WEB-ERP
           </button>
           
           <button class="btn btn-danger fw-bold shadow-sm flex-grow-1" @click="sapuBersihDatabase">
@@ -29,7 +29,7 @@
           </button>
 
           <button class="btn btn-warning fw-bold shadow-sm flex-grow-1" @click="showDuplicateModal = true">
-            <i class="fas fa-clone me-2"></i> CEK ITEM GANDA
+            <i class="fas fa-clone me-2"></i> CEK KODE GANDA
           </button>
 
           <!-- 🔥 KUNCI GANDA: Tombol Ini Cuma Muncul di Layar manoramasnif@gmail.com 🔥 -->

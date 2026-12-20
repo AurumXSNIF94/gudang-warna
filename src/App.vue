@@ -47,7 +47,8 @@
             :role="currentRole"
             @transaksi="onTransaksi"
             @riwayat="onRiwayat"
-            @cek-random="onCekRandom" 
+            @cek-random="onCekRandom"
+            @hapus-item="onHapusItem" 
           />
         </div>
         
@@ -120,7 +121,7 @@ import { showSuratJalanModal } from './composables/useSuratJalan'
 import { showBlokModal } from './composables/useBlok'
 
 const { initAuth } = useAuth()
-const { refreshData, sapuBersihDatabase, catatStokRandom } = useStok()
+const { refreshData, sapuBersihDatabase, catatStokRandom, hapusItemBaru } = useStok()
 const { bukaRiwayat } = useHist()
 const { bukaTransaksi } = useTrans()
 
@@ -147,6 +148,23 @@ initAuth(user => {
   }
 })
 
+const onHapusItem = async (item) => {
+  const konfirmasi = await window.Swal.fire({
+    title: 'Hapus item baru?',
+    html: 'Item <b>' + item.nama + '</b> (<code>' + item.kodeErp + '</code>) akan dihapus dari master.',
+    text: 'Penghapusan hanya diizinkan jika item belum memiliki riwayat transaksi.',
+    icon: 'warning', showCancelButton: true,
+    confirmButtonColor: '#dc2626', cancelButtonColor: '#64748b',
+    confirmButtonText: 'Ya, Hapus Item', cancelButtonText: 'Batal'
+  })
+  if (!konfirmasi.isConfirmed) return
+  try {
+    await hapusItemBaru(item.idUnik)
+    window.Swal.fire({ icon: 'success', title: 'Item dihapus', timer: 1600, showConfirmButton: false })
+  } catch (e) {
+    window.Swal.fire('Tidak dapat menghapus item', e.message, 'warning')
+  }
+}
 const onTransaksi = (tipe, item) => bukaTransaksi(tipe, item)
 const onRiwayat   = (id) => bukaRiwayat(id)
 

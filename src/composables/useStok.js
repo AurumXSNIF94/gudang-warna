@@ -357,6 +357,10 @@ export function useStok() {
       get(dbRef(db, 'riwayat_transaksi/' + idUnik))
     ])
     if (!masterSnap.exists()) throw new Error('Item sudah tidak ditemukan.')
+    const masterData = masterSnap.val() || {}
+    if ((Number(masterData.stok) || 0) !== 0 || (Number(masterData.stokAwal) || 0) !== 0) {
+      throw new Error('Item masih memiliki stok aktif atau stok awal. Kosongkan atau pindahkan stok terlebih dahulu agar tidak ada kehilangan persediaan.')
+    }
     if (historySnap.exists() && Object.keys(historySnap.val() || {}).length > 0) {
       throw new Error('Item sudah memiliki riwayat transaksi. Penghapusan diblokir agar histori dan audit stok tetap aman.')
     }
